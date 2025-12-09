@@ -1,3 +1,4 @@
+
 import { generateUuid } from "../../config/uuid/uudi.plugin";
 import { ReservationEntity, ReservationStatus } from "../entities/reservation.entity";
 
@@ -14,7 +15,6 @@ export class CreateReservationUseCase {
     public async reserve(): Promise<ReservationEntity> {
 
         const id = generateUuid()
-        
 
         return new ReservationEntity(
             id,
