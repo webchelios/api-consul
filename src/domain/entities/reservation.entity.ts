@@ -1,7 +1,7 @@
 export enum ReservationStatus {
-    pending,
-    confirmed,
-    cancelled
+    pending = "pending",
+    confirmed = "confimed",
+    cancelled = "cancelled",
 }
 
 export class ReservationEntity {
