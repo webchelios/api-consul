@@ -1,17 +1,15 @@
 import { ReservationEntity } from "../entities/reservation.entity";
 
 export abstract class ReservationRepository {
-    abstract getReservationByOfficeAndDate(
+    abstract findById(id: string): Promise<ReservationEntity | null>;
+    abstract findByProfessional(professionalId: string): Promise<ReservationEntity[]>;
+    abstract findByOffice(officeId: string): Promise<ReservationEntity[]>;
+    abstract findByOfficeAndDate(
         officeId: string,
         date: string
     ): Promise<ReservationEntity[]>
 
-    abstract create(reservation: ReservationEntity): Promise<ReservationEntity>;
-
-    abstract findById(id: string): Promise<ReservationEntity | null>;
-    abstract findByProfessional(professionalId: string): Promise<ReservationEntity[]>;
-    abstract findByOffice(officeId: string): Promise<ReservationEntity[]>;
-
+    abstract save(reservation: ReservationEntity): Promise<void>;
     abstract cancel(id: string): Promise<void>;
     abstract confirm(id: string): Promise<void>;
     abstract reschedule(
@@ -19,5 +17,4 @@ export abstract class ReservationRepository {
         newStartTime: Date,
         newEndTime: Date
     ): Promise<ReservationEntity>;
-
 }

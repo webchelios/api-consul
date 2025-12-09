@@ -1,32 +1,31 @@
 
 import { generateUuid } from "../../config/uuid/uudi.plugin";
-import { ReservationEntity, ReservationStatus } from "../entities/reservation.entity";
+import { CreateReservationDto } from "../dtos/create-reservation.dto";
+import { ReservationEntity } from "../entities/reservation.entity";
+import { ReservationRepository } from "../repository/reservation.respository";
 
 export class CreateReservationUseCase {
 
     constructor(
-        public readonly professionalId: string,
-        public readonly officeId: string,
-        public readonly date: string,
-        public readonly startTime: string,
-        public readonly endTime: string,
+        public readonly repository: ReservationRepository
     ) {}
 
-    public async reserve(): Promise<ReservationEntity> {
+    public async reserve(reservationObject: CreateReservationDto): Promise<ReservationEntity> {
 
         const id = generateUuid()
 
-        return new ReservationEntity(
+        const reservation = ReservationEntity.create({
             id,
-            this.professionalId,
-            this.officeId,
-            this.date,
-            this.startTime,
-            this.endTime,
-            ReservationStatus.confirmed,
-            new Date(),
-            new Date(),
-        )
+            professionalId: reservationObject.professionalId,
+            officeId: reservationObject.officeId,
+            date: reservationObject.date,
+            startTime: reservationObject.startTime,
+            endTime:reservationObject.endTime,
+        })
+
+        await this.repository.save(reservation)
+
+        return reservation
     }
 
 }
